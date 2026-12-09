@@ -1,0 +1,639 @@
+/* =========================================
+   BHW CONNECT
+   HEALTHFLOW-STYLE THEME
+   Charcoal sidebar, pale sage canvas,
+   dark-green hero cards, muted-sage panels
+========================================= */
+
+:root {
+    /* greens */
+    --bhw-primary: #3F6B57;
+    --bhw-dark: #2B5240;          /* hero card / strong text */
+    --bhw-dark-hover: #356350;
+
+    /* sidebar (charcoal, as in the mockup) */
+    --bhw-sidebar: #2E3331;
+    --bhw-sidebar-item: #444A47;  /* active / hover pill */
+    --bhw-sidebar-text: #E6ECE8;
+    --bhw-sidebar-muted: #9BA6A0;
+
+    /* surfaces */
+    --bhw-background: #DDE5DF;    /* page canvas */
+    --bhw-panel: #F1F4F1;         /* light cards (charts) */
+    --bhw-sage: #A3B8A9;          /* muted sage cards */
+    --bhw-sage-soft: #B4C6BA;
+    --bhw-white: #FFFFFF;
+
+    /* text */
+    --bhw-text: #2F4238;
+    --bhw-muted: #62766A;
+    --bhw-on-dark: #F0F5F1;
+    --bhw-on-dark-muted: #B9CCC0;
+
+    /* lines + tables */
+    --bhw-border: rgba(43, 82, 64, .10);
+    --bhw-table-header: #E9EFEA;
+    --bhw-table-hover: #F5F8F5;
+    --bhw-table-footer: #F6F9F6;
+
+    --bhw-radius: 20px;
+    --bhw-radius-sm: 12px;
+    --bhw-shadow: 0 6px 18px rgba(43, 82, 64, .08);
+}
+
+
+/* =========================================
+   GLOBAL BACKGROUND
+========================================= */
+
+.fi-body,
+.fi-main,
+.fi-main-ctn {
+    background: var(--bhw-background) !important;
+    color: var(--bhw-text);
+}
+
+
+/* =========================================
+   SIDEBAR
+========================================= */
+
+.fi-sidebar,
+.fi-sidebar-header {
+    background: var(--bhw-sidebar) !important;
+}
+
+.fi-sidebar {
+    border-right: none !important;
+}
+
+.fi-sidebar-header {
+    border-bottom: none !important;
+    box-shadow: none !important;
+}
+
+.fi-sidebar-header *,
+.fi-sidebar-item-label {
+    color: var(--bhw-sidebar-text) !important;
+}
+
+.fi-sidebar-group-label {
+    color: var(--bhw-sidebar-muted) !important;
+    font-weight: 600 !important;
+    opacity: 1 !important;
+}
+
+.fi-sidebar-item-icon {
+    color: var(--bhw-sidebar-muted) !important;
+}
+
+.fi-sidebar-item {
+    margin: 3px 8px !important;
+}
+
+.fi-sidebar-item,
+.fi-sidebar-item-button {
+    border-radius: var(--bhw-radius-sm) !important;
+}
+
+.fi-sidebar-item-button {
+    transition: background-color .2s ease;
+}
+
+/* Hover */
+
+.fi-sidebar .fi-sidebar-item:not(.fi-active):hover,
+.fi-sidebar .fi-sidebar-item:not(.fi-active) .fi-sidebar-item-button:hover {
+    background: rgba(255, 255, 255, .07) !important;
+}
+
+.fi-sidebar .fi-sidebar-item:not(.fi-active):hover *,
+.fi-sidebar .fi-sidebar-item:not(.fi-active) .fi-sidebar-item-button:hover * {
+    color: #FFFFFF !important;
+}
+
+/* Active: lighter charcoal pill with white text */
+
+.fi-sidebar .fi-sidebar-item.fi-active,
+.fi-sidebar .fi-sidebar-item.fi-active .fi-sidebar-item-button,
+.fi-sidebar .fi-sidebar-item.fi-active .fi-sidebar-item-button:hover {
+    background: var(--bhw-sidebar-item) !important;
+}
+
+.fi-sidebar .fi-sidebar-item.fi-active * {
+    color: #FFFFFF !important;
+    font-weight: 600 !important;
+}
+
+.fi-sidebar-item-button:focus-visible {
+    outline: 2px solid #A9CBB5 !important;
+    outline-offset: 2px;
+}
+
+
+/* =========================================
+   TOP NAVIGATION
+   Transparent so it melts into the canvas
+========================================= */
+
+.fi-topbar {
+    background: var(--bhw-background) !important;
+    border-bottom: none !important;
+    box-shadow: none !important;
+}
+
+.fi-topbar > nav,
+.fi-topbar nav {
+    background: transparent !important;
+    box-shadow: none !important;
+    --tw-ring-shadow: 0 0 #0000 !important;
+}
+
+.fi-topbar * {
+    color: var(--bhw-text);
+}
+
+
+/* =========================================
+   PAGE HEADINGS
+========================================= */
+
+.fi-header-heading {
+    color: var(--bhw-dark) !important;
+    font-weight: 700 !important;
+    letter-spacing: -.4px;
+}
+
+.fi-header-subheading {
+    color: var(--bhw-muted) !important;
+}
+
+
+/* =========================================
+   STATISTICS CARDS
+   Muted sage by default; first card is the
+   dark-green "hero" like Daily Snapshot
+========================================= */
+
+.fi-wi-stats-overview-stat {
+    background: var(--bhw-sage) !important;
+    border: none !important;
+    border-radius: var(--bhw-radius) !important;
+    box-shadow: var(--bhw-shadow) !important;
+    --tw-ring-shadow: 0 0 #0000 !important;
+}
+
+.fi-wi-stats-overview-stat-label {
+    color: var(--bhw-text) !important;
+    font-weight: 500;
+}
+
+.fi-wi-stats-overview-stat-value {
+    color: var(--bhw-dark) !important;
+    font-weight: 700 !important;
+}
+
+.fi-wi-stats-overview-stat-description {
+    color: var(--bhw-muted) !important;
+}
+
+/* Hero card */
+
+.fi-wi-stats-overview-stat:first-child {
+    background: var(--bhw-dark) !important;
+}
+
+.fi-wi-stats-overview-stat:first-child .fi-wi-stats-overview-stat-label,
+.fi-wi-stats-overview-stat:first-child .fi-wi-stats-overview-stat-value {
+    color: var(--bhw-on-dark) !important;
+}
+
+.fi-wi-stats-overview-stat:first-child .fi-wi-stats-overview-stat-description {
+    color: var(--bhw-on-dark-muted) !important;
+}
+
+
+/* =========================================
+   SECTIONS AND CARDS
+========================================= */
+
+.fi-section {
+    background: var(--bhw-sage) !important;
+    border: none !important;
+    border-radius: var(--bhw-radius) !important;
+    box-shadow: var(--bhw-shadow) !important;
+    --tw-ring-shadow: 0 0 #0000 !important;
+}
+
+.fi-section-header {
+    border-bottom: 1px solid var(--bhw-border) !important;
+}
+
+.fi-section-header-heading {
+    color: var(--bhw-dark) !important;
+    font-weight: 700;
+}
+
+
+/* =========================================
+   CHART CARDS
+   Light panel, like "Weekly Activity"
+========================================= */
+
+/* Outer wrapper: invisible, just stretches to the row height */
+.fi-wi-chart {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    --tw-ring-shadow: 0 0 #0000 !important;
+    border-radius: var(--bhw-radius) !important;
+}
+
+/* Inner section is the real card: light panel, fills the wrapper */
+.fi-wi-chart .fi-section,
+.fi-wi-chart > .fi-section {
+    background: var(--bhw-panel) !important;
+    height: 100% !important;
+    border-radius: var(--bhw-radius) !important;
+    box-shadow: var(--bhw-shadow) !important;
+}
+
+.fi-wi-chart .fi-section-header {
+    border-bottom: none !important;
+}
+
+.fi-wi-chart-header {
+    background: transparent !important;
+    border-bottom: none !important;
+    padding: 18px 20px 4px !important;
+}
+
+.fi-wi-chart canvas {
+    background: transparent !important;
+}
+
+
+/* =========================================
+   TABLE CONTAINER
+========================================= */
+
+.fi-ta-ctn {
+    background: var(--bhw-panel) !important;
+    border: none !important;
+    border-radius: var(--bhw-radius) !important;
+    overflow: hidden !important;
+    box-shadow: var(--bhw-shadow) !important;
+    --tw-ring-shadow: 0 0 #0000 !important;
+}
+
+.fi-ta-header-ctn {
+    background: transparent !important;
+    border-bottom: 1px solid var(--bhw-border) !important;
+    padding: 14px 18px !important;
+}
+
+
+/* =========================================
+   TABLE HEADINGS
+========================================= */
+
+.fi-ta-table thead tr,
+.fi-ta-table thead th,
+.fi-ta-header-cell {
+    background: var(--bhw-table-header) !important;
+    color: var(--bhw-dark) !important;
+    font-weight: 600 !important;
+    border-bottom: 1px solid var(--bhw-border) !important;
+}
+
+
+/* =========================================
+   TABLE BODY
+========================================= */
+
+.fi-ta-row {
+    background: transparent !important;
+    transition: background-color .2s ease;
+}
+
+.fi-ta-row:hover {
+    background: var(--bhw-table-hover) !important;
+}
+
+.fi-ta-cell {
+    border-bottom: 1px solid var(--bhw-border) !important;
+}
+
+
+/* =========================================
+   TABLE FOOTER
+========================================= */
+
+.fi-ta-footer,
+.fi-ta-ctn > div:last-child {
+    background: var(--bhw-table-footer);
+}
+
+.fi-ta-footer {
+    border-top: 1px solid var(--bhw-border) !important;
+    padding: 12px 18px !important;
+}
+
+
+/* =========================================
+   FORM INPUTS
+========================================= */
+
+.fi-input-wrp {
+    background: var(--bhw-white) !important;
+    border-radius: var(--bhw-radius-sm) !important;
+}
+
+.fi-input-wrp:focus-within {
+    box-shadow: 0 0 0 2px rgba(63, 107, 87, .25) !important;
+}
+
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+.fi-btn-color-primary {
+    background: var(--bhw-dark) !important;
+    border-radius: var(--bhw-radius-sm) !important;
+    transition: background-color .2s ease;
+}
+
+.fi-btn-color-primary:hover {
+    background: var(--bhw-dark-hover) !important;
+}
+
+
+/* =========================================
+   BADGES
+========================================= */
+
+.fi-badge {
+    border-radius: 8px !important;
+    font-weight: 600;
+}
+
+
+/* =========================================
+   MODALS
+========================================= */
+
+.fi-modal-window {
+    border-radius: var(--bhw-radius) !important;
+    overflow: hidden;
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 768px) {
+
+    .fi-section,
+    .fi-ta-ctn,
+    .fi-wi-chart,
+    .fi-wi-stats-overview-stat {
+        border-radius: 14px !important;
+    }
+
+    .fi-wi-chart-header {
+        padding: 14px !important;
+    }
+}
+
+
+/* =========================================
+   LAYOUT + DIVIDER FIXES (v3)
+========================================= */
+
+/* Use the full width instead of a narrow centered column */
+.fi-main,
+.fi-page,
+.fi-page-main,
+.fi-main-ctn > .fi-main {
+    max-width: none !important;
+}
+
+.fi-main {
+    padding-inline: 32px !important;
+}
+
+/* Remove every divider line inside cards (Filament draws them on the
+   section header AND on the content container below it) */
+.fi-section-content-ctn,
+.fi-section-header,
+.fi-section > header,
+.fi-section-header + div,
+.fi-wi-chart .fi-section-content-ctn,
+.fi-wi-chart .fi-section-header {
+    border-top: none !important;
+    border-bottom: none !important;
+    border-color: transparent !important;
+}
+
+.fi-section .divide-y > :not([hidden]) ~ :not([hidden]),
+.fi-section.divide-y > :not([hidden]) ~ :not([hidden]) {
+    border-top-width: 0 !important;
+}
+
+/* Bolder, larger card titles like the reference */
+.fi-section-header-heading {
+    font-size: 1.05rem !important;
+    font-weight: 700 !important;
+    color: var(--bhw-dark) !important;
+}
+
+.fi-section-header-description {
+    color: var(--bhw-muted) !important;
+}
+
+/* Bigger stat numbers */
+.fi-wi-stats-overview-stat-value {
+    font-size: 2rem !important;
+}
+
+/* Chart cards: a little breathing room */
+.fi-wi-chart .fi-section-content {
+    padding: 8px 20px 20px !important;
+}
+
+/* Page title like "Dashboard" in the reference */
+.fi-header-heading {
+    font-size: 1.75rem !important;
+}
+
+
+/* =========================================
+   STAT CARD HOVER GLOW
+========================================= */
+
+.fi-wi-stats-overview-stat {
+    transition: box-shadow .25s ease, transform .25s ease, background-color .25s ease;
+}
+
+.fi-wi-stats-overview-stat:hover {
+    transform: translateY(-2px);
+    box-shadow:
+        0 0 0 1px rgba(43, 82, 64, .35),
+        0 0 22px 4px rgb(77, 183, 134),
+        0 10px 24px rgba(43, 82, 64, .18) !important;
+}
+
+/* Dark hero card: a lighter, minty glow so it shows on the dark green */
+.fi-wi-stats-overview-stat:first-child:hover {
+    box-shadow:
+        0 0 0 1px rgba(0, 0, 0, 0.45),
+        0 0 24px 5px rgba(120, 190, 150, .50),
+        0 10px 24px rgba(43, 82, 64, .22) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fi-wi-stats-overview-stat {
+        transition: box-shadow .25s ease;
+    }
+
+    .fi-wi-stats-overview-stat:hover {
+        transform: none;
+    }
+}
+
+
+/* =========================================
+   TOP BAR + HEADER POLISH
+========================================= */
+
+/* Topbar controls become soft rounded buttons */
+.fi-topbar .fi-icon-btn,
+.fi-topbar .fi-topbar-open-sidebar-btn,
+.fi-topbar .fi-topbar-close-sidebar-btn {
+    background: rgba(144, 196, 168, 0.814) !important;
+    border-radius: 12px !important;
+    color: var(--bhw-dark) !important;
+    transition: background-color .2s ease, box-shadow .2s ease;
+}
+
+.fi-topbar .fi-icon-btn:hover {
+    background: #6aff91ed !important;
+    box-shadow: 0 2px 10px rgba(43, 82, 64, .15);
+}
+
+.fi-topbar .fi-icon-btn svg {
+    color: var(--bhw-dark) !important;
+}
+
+/* Search field as a white pill */
+.fi-topbar .fi-global-search-field .fi-input-wrp {
+    background: rgba(166, 229, 141, 0.833) !important;
+    border-radius: 999px !important;
+    box-shadow: none !important;
+}
+
+/* Avatar gets a green ring */
+.fi-topbar .fi-avatar {
+    box-shadow: 0 0 0 2px #6ace9a, 0 0 0 4px var(--bhw-primary);
+}
+
+/* Notification badge in the same clay tone as "Missed" */
+.fi-topbar .fi-icon-btn-badge-ctn .fi-badge {
+    background: #C98A7A !important;
+    color: #FFFFFF !important;
+}
+
+/* Heading block: accent bar + more presence */
+.fi-header {
+    position: relative;
+    padding-left: 18px;
+    margin-bottom: 8px;
+}
+
+.fi-header::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 6px;
+    bottom: 6px;
+    width: 5px;
+    border-radius: 999px;
+    background: linear-gradient(180deg, var(--bhw-primary), var(--bhw-dark));
+}
+
+.fi-header-subheading {
+    margin-top: 2px;
+    font-size: .95rem;
+}
+
+
+/* =========================================
+   HOVER GLOW: TABLES, CHART CARDS, SECTIONS
+   (softer than the stat cards, and no lift,
+   so large tables and dropdowns don't jump)
+========================================= */
+
+.fi-ta-ctn,
+.fi-section,
+.fi-wi-chart .fi-section {
+    transition: box-shadow .3s ease;
+}
+
+.fi-ta-ctn:hover,
+.fi-section:hover,
+.fi-wi-chart .fi-section:hover {
+    box-shadow:
+        0 0 0 1px rgba(43, 82, 64, .25),
+        0 0 20px 3px rgba(63, 125, 96, .32),
+        0 8px 22px rgba(43, 82, 64, .12) !important;
+}
+
+/* Don't glow nested sections (e.g. a section inside a form section) */
+.fi-section .fi-section:hover {
+    box-shadow: var(--bhw-shadow) !important;
+}
+
+/* =========================================
+   SIDEBAR GRADIENT
+========================================= */
+
+.fi-sidebar {
+    background: linear-gradient(180deg, var(--bhw-primary) 0%, var(--bhw-dark) 100%) !important;
+}
+
+/* Let the gradient show through the header and nav instead of a flat colour */
+.fi-sidebar-header,
+.fi-sidebar-nav {
+    background: transparent !important;
+}
+
+/* Active item: soft translucent white so it works on the gradient */
+.fi-sidebar .fi-sidebar-item.fi-active,
+.fi-sidebar .fi-sidebar-item.fi-active .fi-sidebar-item-button,
+.fi-sidebar .fi-sidebar-item.fi-active .fi-sidebar-item-button:hover {
+    background: rgb(255, 255, 255) !important;
+}
+
+.fi-sidebar .fi-sidebar-item.fi-active * {
+    color: #7dd48e !important;
+}
+
+/* Brighter group labels and icons for contrast on the gradient */
+.fi-sidebar-group-label {
+    color: rgba(172, 237, 190, 0.72) !important;
+}
+
+.fi-sidebar-item-icon {
+    color: rgba(142, 226, 139, 0.78) !important;
+}
+
+/* =========================================
+   SIDEBAR GRADIENT: STRONGER (dark top -> light bottom)
+========================================= */
+
+.fi-sidebar {
+    background: linear-gradient(180deg, #17382C 0%, #2B5240 35%, #4F8A6E 100%) !important;
+}
+
